@@ -69,11 +69,12 @@ vector<string> ZagruzitSlovar(const string& filename, const string& category) {
 }
 
 // Сохраняет результат игры в файл game_log.txt
-void SohranitRezultat(bool pobeda, const string& slovo, int oshibki) {
+void SohranitRezultat(bool pobeda, const string& slovo, int oshibki, const string& igrok) {
     ofstream log("game_log.txt", ios::app);
     if (!log.is_open()) return;
 
-    log << (pobeda ? "ПОБЕДА" : "ПОРАЖЕНИЕ")
+    log << "Игрок: " << igrok
+        << (pobeda ? " |ПОБЕДА" : " |ПОРАЖЕНИЕ")
         << " | Слово: " << slovo
         << " | Ошибок: " << oshibki << "/6\n";
     log.close();
@@ -88,6 +89,11 @@ int main() {
     string slovo;
 
     cout << "=== ИГРА ВИСЕЛИЦА ===\n";
+
+    cout << "Введите Ваше Имя\n";
+    string igrok;
+    cin >> igrok;
+
     cout << "Выберите категорию:\n";
     cout << "1 - ЖИВОТНЫЕ (русские)\n";
     cout << "2 - ЖИВОТНЫЕ (английские)\n";
@@ -255,15 +261,14 @@ int main() {
     cout << "\n\n";
 
     if (Skrytoe == slovo) {
-        cout << "ПОЗДРАВЛЯЮ! Вы угадали слово: " << slovo << "\n";
+        cout << igrok << " ПОЗДРАВЛЯЮ! Вы угадали слово: " << slovo << "\n";
     }
     else {
-        cout << "ВЫ ПРОИГРАЛИ! Было загадано слово: " << slovo << "\n";
+        cout << igrok << " ВЫ ПРОИГРАЛИ! Было загадано слово: " << slovo << "\n";
     }
     cout << "\n";
 
-    SohranitRezultat(Skrytoe == slovo, slovo, Oshibka);
-
+    SohranitRezultat(Skrytoe == slovo, slovo, Oshibka, igrok);
     cout << "Хотите сыграть ещё раз? " << "\n";
     cout << "Введите 1 если ДА, любой символ если НЕТ" << "\n";
     int Vybor = 0;
